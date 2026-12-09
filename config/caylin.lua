@@ -1,5 +1,5 @@
 -- Caylin's first real widget: active Hyprland workspace + local time.
--- This file belongs to the Caylin folder. Edit it, then restart Caylin.
+-- This is the shipped default template. Edit ~/.config/caylin/caylin.lua instead.
 return {
   width = 240,
   height = 34,

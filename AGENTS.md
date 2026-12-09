@@ -65,7 +65,7 @@ Do not put all behavior into `main.rs`. If a file starts accumulating unrelated 
 
 ### Surface
 
-The default surface is a compact, top-center notch. It is a single rounded capsule or a near-capsule rectangle with a restrained height. It must not look like a generic GTK window.
+The default surface is a compact, top-center notch. Its upper edge is flat and its lower corners are rounded so it reads as a surface emerging from the top edge, not as a generic floating GTK capsule.
 
 The layer-shell window behind the notch must be fully transparent. A visible square or white rectangle around the rounded surface is a defect.
 
@@ -74,7 +74,7 @@ Default geometry should remain compact:
 - Width: approximately 220–260 logical pixels for the collapsed state.
 - Height: approximately 32–38 logical pixels for the collapsed state.
 - Top margin: approximately 2–6 logical pixels.
-- Corner radius: at least half the collapsed height.
+- Lower corner radius: approximately half the collapsed height.
 - Horizontal padding: approximately 14–20 logical pixels.
 - Border: one subtle pixel, not a bright outline.
 

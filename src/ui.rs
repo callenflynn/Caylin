@@ -57,15 +57,18 @@ fn build_monitor_window(app: &Application, config: &Config, monitor: &gtk4::gdk:
 
     let label = Label::new(Some(&hyprland::notch_text()));
     label.set_widget_name("notch-label");
+    label.set_margin_start(18);
+    label.set_margin_end(18);
     notch.append(&label);
     window.set_child(Some(&notch));
 
     let mut css = String::new();
     let _ = write!(
         css,
-        ".caylin-window {{ background: transparent; }} #notch {{ background: {}; border: 1px solid {}; border-radius: {}px; padding: 0 18px; }} #notch-label {{ color: {}; font: {} {}px sans-serif; }}",
+        "window.caylin-window, .caylin-window {{ background-color: transparent; background-image: none; box-shadow: none; }} #notch {{ background-color: {}; background-image: none; border: 1px solid {}; border-top-width: 0; border-radius: 0 0 {}px {}px; }} #notch-label {{ color: {}; font: {} {}px sans-serif; }}",
         config.background,
         config.border,
+        config.height / 2,
         config.height / 2,
         config.foreground,
         config.font_weight,
