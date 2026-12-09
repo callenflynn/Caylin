@@ -52,6 +52,19 @@ If you use Hyprland's Lua config, add this one line to `~/.config/hypr/hyprland.
 loadfile(os.getenv("HOME") .. "/Caylin/hyprland/caylin.lua")()
 ```
 
+Or let the Go helper add it once:
+
+```sh
+go run ./cmd/caylinctl install-hyprland
+```
+
+The command checks for the exact `loadfile(...)` line first. If it is already present, it changes nothing. Otherwise it appends:
+
+```lua
+-- this is necessary for caylin
+loadfile(os.getenv("HOME") .. "/Caylin/hyprland/caylin.lua")()
+```
+
 That file starts Caylin from `/home/shell-dev/Caylin` and sets the renderer before GTK starts. If your checkout lives elsewhere, change the path in that one line and in `hyprland/caylin.lua`.
 
 For legacy `hyprland.conf`, use this instead:
