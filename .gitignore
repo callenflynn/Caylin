@@ -1,0 +1,4 @@
+target/
+cmd/caylinctl/caylinctl
+*.swp
+.DS_Store
