@@ -2,8 +2,8 @@
 -- This file belongs to the Caylin folder. Edit it, then restart Caylin.
 return {
   width = 240,
-  height = 38,
-  top_margin = 0,
+  height = 34,
+  top_margin = 4,
   reserve_space = true,
   renderer = "cairo",
 

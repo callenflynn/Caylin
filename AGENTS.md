@@ -72,8 +72,8 @@ The layer-shell window behind the notch must be fully transparent. A visible squ
 Default geometry should remain compact:
 
 - Width: approximately 220–260 logical pixels for the collapsed state.
-- Height: approximately 34–42 logical pixels for the collapsed state.
-- Top margin: approximately 6–12 logical pixels.
+- Height: approximately 32–38 logical pixels for the collapsed state.
+- Top margin: approximately 2–6 logical pixels.
 - Corner radius: at least half the collapsed height.
 - Horizontal padding: approximately 14–20 logical pixels.
 - Border: one subtle pixel, not a bright outline.
@@ -160,7 +160,7 @@ A state change may animate once. A stable state should remain visually still.
 
 ## Layer-shell behavior
 
-The notch belongs on the top layer and should be centered horizontally. The default collapsed notch reserves a compact top safe band equal to its height, with no extra outer margin. This prevents overlap while keeping the lost space small. A floating mode may disable this explicitly through configuration. Layer-shell exclusive zones are edge bands, not island-shaped holes, so do not pretend that a compositor-independent exclusive zone can reserve only the center pixels.
+The notch belongs on the top layer and should be centered horizontally. The default collapsed notch reserves a compact top safe band equal to its height plus a small top gap. This prevents overlap while keeping the lost space small. A floating mode may disable this explicitly through configuration. Layer-shell exclusive zones are edge bands, not island-shaped holes, so do not pretend that a compositor-independent exclusive zone can reserve only the center pixels.
 
 The window must:
 
