@@ -34,7 +34,7 @@ From the Caylin checkout, run:
 ./install.sh
 ```
 
-The installer builds Caylin, installs `caylin` to `~/.local/bin`, adds that directory to your shell's `PATH` without duplicating the entry, copies the Hyprland Lua module to `~/.config/caylin/hyprland.lua`, and adds a safe loader to an existing `~/.config/hypr/hyprland.lua`. Open a new terminal after installation so the PATH change is loaded.
+The installer selects the stable Rust toolchain explicitly when `rustup` is present. It then builds Caylin, installs `caylin` to `~/.local/bin`, adds that directory to your shell's `PATH` without duplicating the entry, copies the Hyprland Lua module to `~/.config/caylin/hyprland.lua`, and adds a safe loader to an existing `~/.config/hypr/hyprland.lua`. Open a new terminal after installation so the PATH change is loaded.
 
 After installation, the normal one-line startup command is:
 

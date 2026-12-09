@@ -18,7 +18,12 @@ end"
 
 printf 'Building Caylin...\n'
 cd "$ROOT_DIR"
-cargo build --release
+if command -v rustup >/dev/null 2>&1; then
+    rustup toolchain install stable --profile minimal
+    cargo +stable build --release
+else
+    cargo build --release
+fi
 
 mkdir -p "$BIN_DIR" "$CAYLIN_CONFIG_DIR"
 install -m 0755 "$ROOT_DIR/target/release/caylin" "$BIN_DIR/caylin"
