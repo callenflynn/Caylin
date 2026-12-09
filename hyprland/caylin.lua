@@ -1,9 +1,9 @@
 -- Caylin's compositor integration.
--- Keep this file in the Caylin checkout. Load it from your main Hyprland Lua config.
---
--- Add this one line to ~/.config/hypr/hyprland.lua:
--- loadfile(os.getenv("HOME") .. "/Caylin/hyprland/caylin.lua")()
+-- This file is loaded by ~/.config/hypr/hyprland.lua.
 
 local caylin_dir = os.getenv("HOME") .. "/Caylin"
+local caylin_cmd = "env GDK_BACKEND=wayland GSK_RENDERER=cairo " .. caylin_dir .. "/target/release/caylin"
 
-exec-once = "env GDK_BACKEND=wayland GSK_RENDERER=cairo " .. caylin_dir .. "/target/release/caylin"
+hl.on("hyprland.start", function()
+    hl.exec_cmd(caylin_cmd)
+end)
