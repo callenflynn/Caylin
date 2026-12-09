@@ -5,6 +5,7 @@ return {
   height = 34,
   top_margin = 4,
   reserve_space = true,
+  safe_gap = 2,
   renderer = "cairo",
 
   background = "#090909",

@@ -160,7 +160,7 @@ A state change may animate once. A stable state should remain visually still.
 
 ## Layer-shell behavior
 
-The notch belongs on the top layer and should be centered horizontally. The default collapsed notch reserves a compact top safe band equal to its height plus a small top gap. This prevents overlap while keeping the lost space small. A floating mode may disable this explicitly through configuration. Layer-shell exclusive zones are edge bands, not island-shaped holes, so do not pretend that a compositor-independent exclusive zone can reserve only the center pixels.
+The notch belongs on the top layer and should be centered horizontally. The default collapsed notch reserves a compact top safe band equal to its height plus a small top gap. This prevents overlap while keeping the lost space small. Subtract Hyprland’s `general:gaps_out` from the requested exclusive zone so the compositor’s outer gap is not stacked on top of the notch reservation. Leave a small configurable safety gap. A floating mode may disable this explicitly through configuration. Layer-shell exclusive zones are edge bands, not island-shaped holes, so do not pretend that a compositor-independent exclusive zone can reserve only the center pixels.
 
 The window must:
 
@@ -249,6 +249,7 @@ Do not make the user edit Rust to change:
 - Colors.
 - Font size or weight.
 - Poll interval.
+- The small safe gap beneath the notch.
 - Renderer selection.
 - Future feature toggles.
 

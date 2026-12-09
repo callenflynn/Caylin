@@ -1,6 +1,19 @@
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+pub fn outer_gap() -> i32 {
+    Command::new("hyprctl")
+        .args(["getoption", "general:gaps_out", "-j"])
+        .output()
+        .ok()
+        .and_then(|output| {
+            let json: serde_json::Value = serde_json::from_slice(&output.stdout).ok()?;
+            json.get("int")?.as_i64().map(|value| value as i32)
+        })
+        .unwrap_or_default()
+        .max(0)
+}
+
 pub fn notch_text() -> String {
     let workspace = Command::new("hyprctl")
         .args(["activeworkspace", "-j"])

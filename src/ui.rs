@@ -22,10 +22,11 @@ pub fn build(app: &Application, config: Config) {
     window.set_anchor(Edge::Bottom, false);
     window.set_margin(Edge::Top, config.top_margin);
     if config.reserve_space {
-        // Reserve the exact notch strip, including its top breathing room.
-        // Without this, the layer is visible but normal windows can occupy
-        // the same pixels beneath it.
-        window.set_exclusive_zone(config.height + config.top_margin);
+        // Hyprland applies gaps_out to windows after the exclusive zone. By
+        // subtracting it here, the notch does not get a second large gap.
+        let notch_bottom = config.height + config.top_margin;
+        let reserved = (notch_bottom - hyprland::outer_gap() + config.safe_gap).max(0);
+        window.set_exclusive_zone(reserved);
     }
     window.set_keyboard_mode(gtk4_layer_shell::KeyboardMode::None);
 
