@@ -2,7 +2,7 @@
 
 A minimal Hyprland shell, built from scratch without Quickshell.
 
-The first milestone is intentionally tiny: a centered black notch at the top of the screen. Rust owns the real GTK4 layer-shell surface. A small Go helper writes the text shown inside it, so the project has a clean place for future widgets without adding a large framework yet.
+The first milestone is intentionally small but useful: a centered notch at the top of the screen showing the active Hyprland workspace and local time. Rust owns the GTK4 layer-shell surface. The layout is split into modules, and the visual settings live in `config/caylin.lua` inside this repository.
 
 ## Dependencies
 
@@ -28,7 +28,11 @@ From the repository root:
 cargo run --release
 ```
 
-The notch should appear at the top-center. In another terminal, update its label:
+The notch should appear at the top-center with content like `1  ·  23:08`. It reads `config/caylin.lua` by walking up from the executable, so building inside this repository keeps the configuration next to Caylin.
+
+Edit `config/caylin.lua` to change width, height, colors, spacing, or polling speed. Restart Caylin after changing it.
+
+The optional Go helper still exists for testing a custom label:
 
 ```sh
 go run ./cmd/caylinctl -text 'hello'
@@ -38,10 +42,16 @@ The Rust process polls the small runtime status file, so this remains deliberate
 
 ## Start with Hyprland
 
-Add this to `~/.config/hypr/hyprland.conf`:
+Add this to the part of your Hyprland startup configuration that runs commands:
 
 ```ini
 exec-once = /absolute/path/to/Caylin/target/release/caylin
+```
+
+Use the path to your own checkout, for example:
+
+```ini
+exec-once = env GDK_BACKEND=wayland /home/shell-dev/Caylin/target/release/caylin
 ```
 
 Build once first:
@@ -52,4 +62,4 @@ cargo build --release
 
 ## Design direction
 
-Keep the first version calm and small: black surface, soft radius, one label, no panels, no permanent reserved space. Next sensible additions are a clock, workspace state from Hyprland's IPC, and a config file for colors/width.
+Keep the first version calm and small: black surface, soft radius, one useful status line, no panels, and no permanent reserved space. The next sensible additions are click actions, a music/player state, and a small expanded view on hover.

@@ -1,0 +1,15 @@
+-- Caylin's first real widget: active Hyprland workspace + local time.
+-- This file belongs to the Caylin folder. Edit it, then restart Caylin.
+return {
+  width = 240,
+  height = 38,
+  top_margin = 8,
+
+  background = "#090909",
+  border = "#292929",
+  foreground = "#f2f2f2",
+
+  font_size = 13,
+  font_weight = 600,
+  poll_ms = 750,
+}
