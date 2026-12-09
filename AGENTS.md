@@ -166,12 +166,13 @@ A state change may animate once. A stable state should remain visually still.
 
 ## Layer-shell behavior
 
-The notch belongs on the top layer and should be centered horizontally without reserving permanent screen space unless a future expanded surface explicitly requires an exclusive zone.
+The notch belongs on the top layer and should be centered horizontally. The default collapsed notch reserves a narrow top strip equal to its height plus top margin, so tiled and maximized windows do not render underneath it. A floating mode may disable this explicitly through configuration, but it must not be the default.
 
 The window must:
 
 - Use GTK4 layer-shell initialization before presentation.
 - Use the top layer.
+- Request an exclusive zone for the collapsed notch by default.
 - Anchor to the top edge.
 - Avoid keyboard focus while collapsed.
 - Use a transparent window background.

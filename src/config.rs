@@ -6,6 +6,7 @@ use std::path::PathBuf;
 #[derive(Clone, Debug)]
 pub struct Config {
     pub renderer: String,
+    pub reserve_space: bool,
     pub width: i32,
     pub height: i32,
     pub top_margin: i32,
@@ -21,6 +22,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             renderer: "cairo".to_string(),
+            reserve_space: true,
             width: 240,
             height: 38,
             top_margin: 8,
@@ -75,6 +77,7 @@ pub fn load() -> Config {
     let defaults = Config::default();
     Config {
         renderer: table.get("renderer").unwrap_or(defaults.renderer),
+        reserve_space: table.get("reserve_space").unwrap_or(defaults.reserve_space),
         width: table.get("width").unwrap_or(defaults.width),
         height: table.get("height").unwrap_or(defaults.height),
         top_margin: table.get("top_margin").unwrap_or(defaults.top_margin),

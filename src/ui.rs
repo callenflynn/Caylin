@@ -21,6 +21,12 @@ pub fn build(app: &Application, config: Config) {
     window.set_anchor(Edge::Right, false);
     window.set_anchor(Edge::Bottom, false);
     window.set_margin(Edge::Top, config.top_margin);
+    if config.reserve_space {
+        // Reserve the exact notch strip, including its top breathing room.
+        // Without this, the layer is visible but normal windows can occupy
+        // the same pixels beneath it.
+        window.set_exclusive_zone(config.height + config.top_margin);
+    }
     window.set_keyboard_mode(gtk4_layer_shell::KeyboardMode::None);
 
     let notch = GtkBox::new(Orientation::Horizontal, 0);
