@@ -26,6 +26,22 @@ sudo apt install cargo rustc libgtk-4-dev libgtk4-layer-shell-dev pkg-config
 
 You also need a working Wayland/Hyprland session.
 
+## Install once
+
+From the Caylin checkout, run:
+
+```sh
+./install.sh
+```
+
+The installer builds Caylin, installs `caylin` to `~/.local/bin`, adds that directory to your shell's `PATH` without duplicating the entry, copies the Hyprland Lua module to `~/.config/caylin/hyprland.lua`, and adds a safe loader to an existing `~/.config/hypr/hyprland.lua`. Open a new terminal after installation so the PATH change is loaded.
+
+After installation, the normal one-line startup command is:
+
+```sh
+caylin
+```
+
 ## Run it
 
 From the repository root:
@@ -55,7 +71,7 @@ if caylin_config then
 end
 ```
 
-The integration file uses current Hyprland Lua APIs: `hl.on("hyprland.start", ...)` and `hl.exec_cmd(...)`. The old `exec-once = ...` syntax must not be placed in a Lua config.
+The installed integration file uses current Hyprland Lua APIs: `hl.on("hyprland.start", ...)` and `hl.exec_cmd(...)`. The old `exec-once = ...` syntax must not be placed in a Lua config.
 
 This automatic edit can be disabled with `CAYLIN_AUTO_INSTALL=0`. The repository includes the integration at `hyprland/caylin.lua`.
 

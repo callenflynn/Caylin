@@ -313,6 +313,10 @@ If system GTK libraries are unavailable in the development environment, report t
 
 ## Build and runtime commands
 
+The canonical installation path is `./install.sh`. It builds the release binary, installs it to `~/.local/bin` by default, adds that directory to the user shell PATH without duplication, copies the repository-owned Hyprland module to `~/.config/caylin/hyprland.lua`, and adds a safe loader to an existing Hyprland Lua config. It must remain safe to run repeatedly.
+
+Support `CAYLIN_BIN_DIR` for the install destination and `CAYLIN_BIN` for the executable path used by the installed Hyprland module.
+
 The normal development flow is:
 
 ```sh

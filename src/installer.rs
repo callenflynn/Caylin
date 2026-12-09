@@ -5,7 +5,7 @@ use std::path::PathBuf;
 const CAYLIN_LOAD: &str = r#"loadfile(os.getenv("HOME") .. "/Caylin/hyprland/caylin.lua")()"#;
 const CAYLIN_MARKER: &str = "-- this is necessary for caylin";
 const CAYLIN_BLOCK: &str = r#"-- this is necessary for caylin
-local caylin_path = os.getenv("HOME") .. "/Caylin/hyprland/caylin.lua"
+local caylin_path = os.getenv("HOME") .. "/.config/caylin/hyprland.lua"
 local caylin_config = loadfile(caylin_path)
 if caylin_config then
     caylin_config()
