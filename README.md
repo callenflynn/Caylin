@@ -6,7 +6,7 @@ The first milestone is intentionally small but useful: a centered notch at the t
 
 The notch reserves its own top strip by default, so tiled and maximized windows stop below it instead of sliding underneath. Set `reserve_space = false` in `config/caylin.lua` only if you deliberately want a floating overlay.
 
-Caylin uses Rust for the shell, Go for the tiny optional control helper, and Lua only for Hyprland configuration. It does not use Quickshell.
+Caylin uses Rust for the shell and Lua only for Hyprland configuration. It does not use Quickshell.
 
 Caylin defaults GTK to the Cairo renderer. That avoids Vulkan probing on systems where GTK prints `failed to find vk instance`; it is enough for a small status notch. You can change `renderer` in `config/caylin.lua` to `ngl` later if you want GPU rendering.
 
@@ -37,12 +37,6 @@ cargo run --release
 The notch should appear at the top-center with content like `1  ·  23:08`. It reads `config/caylin.lua` by walking up from the executable, so building inside this repository keeps the configuration next to Caylin.
 
 Edit `config/caylin.lua` to change width, height, colors, spacing, or polling speed. Restart Caylin after changing it.
-
-The optional Go helper still exists for testing a custom label:
-
-```sh
-go run ./cmd/caylinctl -text 'hello'
-```
 
 The Rust process polls the small runtime status file, so this remains deliberately simple while the design is still settling.
 

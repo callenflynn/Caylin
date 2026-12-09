@@ -16,9 +16,7 @@ Do not describe or compare Caylin to other named shells, products, operating sys
 
 ## Non-negotiable technology boundaries
 
-Use Rust for the native shell process, GTK4, Wayland layer-shell, Hyprland IPC integration, UI state, rendering behavior, and future interactive surfaces.
-
-Use Go only for small, optional command-line utilities that are independent of the GTK process. Go helpers must remain small, dependency-light, and safe to run repeatedly. Do not move core UI state into Go.
+Use Rust for the native shell process, GTK4, Wayland layer-shell, Hyprland IPC integration, UI state, rendering behavior, command-line operations, and future interactive surfaces.
 
 Use Lua only for Hyprland configuration and Caylin’s repository-local Hyprland integration. Do not use Lua as the UI implementation language.
 
@@ -43,9 +41,6 @@ Caylin/
 │   └── caylin.lua
 ├── hyprland/
 │   └── caylin.lua
-├── cmd/
-│   └── caylinctl/
-│       └── main.go
 └── src/
     ├── main.rs
     ├── config.rs
@@ -63,7 +58,6 @@ Keep Rust modules focused:
 - `ui.rs` owns the GTK4 layer-shell window, widget tree, CSS, and main-loop updates.
 - `config/caylin.lua` contains visual and behavior settings that users are expected to edit.
 - `hyprland/caylin.lua` contains the repository-owned Hyprland Lua integration.
-- `cmd/caylinctl` contains optional, non-UI commands such as writing test status text or installing integration manually.
 
 Do not put all behavior into `main.rs`. If a file starts accumulating unrelated responsibilities, split it before adding more features.
 
@@ -275,26 +269,6 @@ When a command fails:
 
 Future IPC commands should be explicit and documented. Never expose arbitrary shell execution through an unauthenticated or undocumented socket.
 
-## Go helper policy
-
-The Go helper is optional. It must not be required to display the notch.
-
-Keep it standard-library-only unless there is a strong reason otherwise. It may provide:
-
-- Test status text writing.
-- Idempotent Hyprland Lua installation.
-- Small diagnostic commands.
-
-It must:
-
-- Return useful exit codes.
-- Print clear errors to stderr.
-- Avoid overwriting unrelated configuration.
-- Be safe to run multiple times.
-- Avoid becoming a second shell implementation.
-
-If functionality belongs to the running shell, implement it in Rust rather than adding a Go process.
-
 ## Error handling
 
 Startup errors should be actionable and short. Include the relevant path or dependency name.
@@ -319,13 +293,6 @@ Before committing Rust changes:
 ```sh
 cargo fmt --all
 cargo check
-```
-
-Before committing Go changes:
-
-```sh
-gofmt -w cmd/caylinctl/main.go
-go build ./cmd/caylinctl
 ```
 
 Before committing Lua changes:
@@ -358,11 +325,6 @@ cargo build --release
 ./target/release/caylin
 ```
 
-The Go helper can be built separately:
-
-```sh
-go build -o cmd/caylinctl/caylinctl ./cmd/caylinctl
-```
 
 Do not require `sudo` to run Caylin. Do not run the GTK process as root.
 
