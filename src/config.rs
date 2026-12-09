@@ -22,7 +22,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             renderer: "cairo".to_string(),
-            reserve_space: true,
+            reserve_space: false,
             width: 240,
             height: 38,
             top_margin: 8,
