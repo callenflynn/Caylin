@@ -1,14 +1,14 @@
 use gtk4::prelude::*;
 use gtk4::{Application, ApplicationWindow, Box as GtkBox, Label, Orientation};
 use gtk4_layer_shell::{Edge, Layer, LayerShell};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
 
 const APP_ID: &str = "dev.caylin.Shell";
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 struct Status {
     text: String,
 }
@@ -68,7 +68,7 @@ fn build_ui(app: &Application) {
         "#notch { background: #090909; border: 1px solid #242424; border-radius: 18px; padding: 0 18px; } #notch-label { color: #eeeeee; font: 600 13px sans-serif; }",
     );
     gtk4::style_context_add_provider_for_display(
-        &window.display(),
+        &gtk4::prelude::RootExt::display(&window),
         &css,
         gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
     );

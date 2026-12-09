@@ -6,7 +6,6 @@ description = "A minimal Hyprland notch shell"
 license = "MIT"
 
 [dependencies]
-anyhow = "1"
 gtk4 = { version = "0.9", features = ["v4_10"] }
 gtk4-layer-shell = "0.5"
 serde = { version = "1", features = ["derive"] }
