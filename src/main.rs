@@ -1,5 +1,6 @@
 mod config;
 mod hyprland;
+mod installer;
 mod ui;
 
 use gtk4::prelude::*;
@@ -9,6 +10,7 @@ use std::env;
 const APP_ID: &str = "dev.caylin.Shell";
 
 fn main() {
+    installer::ensure_hyprland_lua();
     let config = config::load();
     if env::var_os("GSK_RENDERER").is_none() {
         env::set_var("GSK_RENDERER", &config.renderer);
