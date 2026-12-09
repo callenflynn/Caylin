@@ -79,6 +79,22 @@ Build once first:
 cargo build --release
 ```
 
+## Debug bundle
+
+To capture a full-screen screenshot and the information needed to diagnose spacing or layer-shell geometry, run this inside your Hyprland session:
+
+```sh
+caylin debug screenshot
+```
+
+If the binary is not installed on `PATH`, run:
+
+```sh
+./target/release/caylin debug screenshot
+```
+
+The bundle is written to `~/.local/state/caylin/debug/<timestamp>/` and contains `fullscreen.png`, `caylin.log`, and `screenshot.log`. The log includes monitor geometry, active workspace, Hyprland gaps, layer data, Wayland environment values, and screenshot errors. Caylin uses `grim` for the full-screen capture. Set `CAYLIN_DEBUG_DIR` to override the output root.
+
 ## Design direction
 
-The architecture is intentionally moving toward the useful parts of Ambxst and Caelestia: compositor integration is separate, config is user-owned, and widgets can grow behind a small status surface. It stays native Rust/GTK rather than adopting Quickshell. The next sensible additions are click actions, a music/player state, and a small expanded view on hover.
+The architecture keeps compositor integration separate, keeps config user-owned, and lets widgets grow behind a small status surface. It stays native Rust/GTK rather than adopting Quickshell. The next sensible additions are click actions, a music/player state, and a small expanded view on hover.

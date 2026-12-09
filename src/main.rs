@@ -1,3 +1,4 @@
+mod cli;
 mod config;
 mod hyprland;
 mod installer;
@@ -10,6 +11,9 @@ use std::env;
 const APP_ID: &str = "dev.caylin.Shell";
 
 fn main() {
+    if cli::run() {
+        return;
+    }
     installer::ensure_hyprland_lua();
     let config = config::load();
     if env::var_os("GSK_RENDERER").is_none() {

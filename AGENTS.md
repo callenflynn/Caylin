@@ -329,6 +329,16 @@ cargo build --release
 
 Do not require `sudo` to run Caylin. Do not run the GTK process as root.
 
+## Debug bundles
+
+Keep `caylin debug screenshot` independent from GTK startup. It must run before creating the application so it can diagnose shell startup and geometry problems.
+
+Write bundles under `$XDG_STATE_HOME/caylin/debug/<timestamp>/`, falling back to `$HOME/.local/state/caylin/debug/<timestamp>/`. Support `CAYLIN_DEBUG_DIR` as an explicit override.
+
+Each bundle should contain a full-screen screenshot when `grim` is available, a main Caylin log, and a screenshot-command log. Capture enough context to diagnose spacing: monitor geometry, active workspace, outer and inner Hyprland gaps, layer data, Wayland display variables, and renderer variables.
+
+The command must print the bundle path and must still create useful logs when `grim` is missing or Hyprland commands fail.
+
 ## Commit and change discipline
 
 Keep commits focused. Prefer commit messages such as:
