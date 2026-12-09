@@ -3,8 +3,8 @@
 return {
   width = 240,
   height = 38,
-  top_margin = 8,
-  reserve_space = false,
+  top_margin = 0,
+  reserve_space = true,
   renderer = "cairo",
 
   background = "#090909",

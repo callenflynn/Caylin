@@ -22,10 +22,10 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             renderer: "cairo".to_string(),
-            reserve_space: false,
+            reserve_space: true,
             width: 240,
             height: 38,
-            top_margin: 8,
+            top_margin: 0,
             background: "#090909".to_string(),
             border: "#292929".to_string(),
             foreground: "#f2f2f2".to_string(),

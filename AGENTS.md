@@ -160,13 +160,13 @@ A state change may animate once. A stable state should remain visually still.
 
 ## Layer-shell behavior
 
-The notch belongs on the top layer and should be centered horizontally. The default collapsed notch floats without consuming desktop space. A reserved top strip may be enabled explicitly through configuration, but it must not be the default because layer-shell exclusive zones behave like panel reservations across the anchored edge.
+The notch belongs on the top layer and should be centered horizontally. The default collapsed notch reserves a compact top safe band equal to its height, with no extra outer margin. This prevents overlap while keeping the lost space small. A floating mode may disable this explicitly through configuration. Layer-shell exclusive zones are edge bands, not island-shaped holes, so do not pretend that a compositor-independent exclusive zone can reserve only the center pixels.
 
 The window must:
 
 - Use GTK4 layer-shell initialization before presentation.
 - Use the top layer.
-- Request an exclusive zone only when the user explicitly enables reserved-space mode.
+- Request an exclusive zone for the compact safe band by default.
 - Anchor to the top edge.
 - Avoid keyboard focus while collapsed.
 - Use a transparent window background.

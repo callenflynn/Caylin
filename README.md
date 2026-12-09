@@ -4,7 +4,7 @@ A minimal Hyprland shell, built from scratch without Quickshell.
 
 The first milestone is intentionally small but useful: a centered notch at the top of the screen showing the active Hyprland workspace and local time. Rust owns the GTK4 layer-shell surface. The layout is split into modules, and the visual settings live in `config/caylin.lua` inside this repository.
 
-The notch floats by default and does not consume desktop space. Set `reserve_space = true` in `config/caylin.lua` only if you deliberately want Hyprland to reserve a top strip like a panel.
+The notch reserves a compact top safe band by default, equal to its height with no extra outer margin. This keeps windows from overlapping it without wasting additional space. Set `reserve_space = false` only if you deliberately want a floating overlay.
 
 Caylin uses Rust for the shell and Lua only for Hyprland configuration. It does not use Quickshell.
 
