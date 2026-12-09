@@ -1,5 +1,5 @@
 use std::env;
-use std::fs::{self, File};
+use std::fs::{self, File, OpenOptions};
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
@@ -7,12 +7,115 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 pub fn run() -> bool {
     let mut args = env::args().skip(1);
-    match (args.next().as_deref(), args.next().as_deref()) {
-        (Some("debug"), Some("screenshot")) => {
+    match args.next().as_deref() {
+        Some("debug") if args.next().as_deref() == Some("screenshot") => {
             capture_debug_bundle();
             true
         }
+        Some("settings") => {
+            settings(args.collect());
+            true
+        }
         _ => false,
+    }
+}
+
+fn settings(args: Vec<String>) {
+    match args.first().map(String::as_str) {
+        None | Some("help") => print_settings_help(),
+        Some("path") => println!("{}", crate::config::user_config_path().display()),
+        Some("show") => show_settings(),
+        Some("init") => {
+            init_settings();
+        }
+        Some("edit") => edit_settings(),
+        Some(command) => {
+            eprintln!("Caylin settings: unknown command '{command}'");
+            print_settings_help();
+        }
+    }
+}
+
+fn print_settings_help() {
+    println!(
+        "Caylin settings\n\n  caylin settings path   Print the settings file path\n  caylin settings show   Print the active settings\n  caylin settings init   Create the default settings file\n  caylin settings edit   Open the settings file in $VISUAL or $EDITOR"
+    );
+}
+
+fn show_settings() {
+    let path = crate::config::user_config_path();
+    match fs::read_to_string(&path) {
+        Ok(contents) => {
+            println!("# {}\n{}", path.display(), contents);
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            println!("No user settings file exists at {}.", path.display());
+            println!("Run: caylin settings init");
+        }
+        Err(error) => eprintln!(
+            "Caylin settings: could not read {}: {error}",
+            path.display()
+        ),
+    }
+}
+
+fn init_settings() -> Option<PathBuf> {
+    let path = crate::config::user_config_path();
+    if path.exists() {
+        println!("Settings already exist: {}", path.display());
+        return Some(path);
+    }
+
+    if let Some(parent) = path.parent() {
+        if let Err(error) = fs::create_dir_all(parent) {
+            eprintln!(
+                "Caylin settings: could not create {}: {error}",
+                parent.display()
+            );
+            return None;
+        }
+    }
+
+    match OpenOptions::new().write(true).create_new(true).open(&path) {
+        Ok(mut file) => {
+            if let Err(error) = file.write_all(crate::config::DEFAULT_CONFIG.as_bytes()) {
+                eprintln!(
+                    "Caylin settings: could not write {}: {error}",
+                    path.display()
+                );
+                return None;
+            }
+            println!("Created settings: {}", path.display());
+            Some(path)
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => Some(path),
+        Err(error) => {
+            eprintln!(
+                "Caylin settings: could not create {}: {error}",
+                path.display()
+            );
+            None
+        }
+    }
+}
+
+fn edit_settings() {
+    let Some(path) = init_settings() else {
+        return;
+    };
+    let editor = env::var("VISUAL")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .or_else(|| env::var("EDITOR").ok())
+        .unwrap_or_else(|| "vi".to_string());
+    let status = Command::new("sh")
+        .arg("-c")
+        .arg("exec \"$0\" \"$1\"")
+        .arg(&editor)
+        .arg(&path)
+        .status();
+    if let Err(error) = status {
+        eprintln!("Caylin settings: could not start {editor}: {error}");
     }
 }
 

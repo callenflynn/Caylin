@@ -2,9 +2,9 @@
 
 A minimal Hyprland shell, built from scratch without Quickshell.
 
-The first milestone is intentionally small but useful: a centered notch at the top of the screen showing the active Hyprland workspace and local time. Rust owns the GTK4 layer-shell surface. The layout is split into modules, and the visual settings live in `config/caylin.lua` inside this repository.
+The first milestone is intentionally small but useful: a centered notch at the top of the screen showing the active Hyprland workspace and local time. Rust owns the GTK4 layer-shell surface. The layout is split into modules, and user settings live in `~/.config/caylin/caylin.lua`.
 
-The notch reserves a compact top safe band by default, equal to its height plus a small top gap. Caylin subtracts Hyprland's configured `general:gaps_out` from the reservation so that gap is not applied twice. The default remaining safety gap is 2px; tune `safe_gap` in `config/caylin.lua` if needed. Set `reserve_space = false` only if you deliberately want a floating overlay.
+The notch reserves a compact top safe band by default, equal to its height plus a small top gap. Caylin subtracts Hyprland's configured `general:gaps_out` from the reservation so that gap is not applied twice. The default remaining safety gap is 2px; tune `safe_gap` in `~/.config/caylin/caylin.lua` if needed. Set `reserve_space = false` only if you deliberately want a floating overlay.
 
 Caylin uses Rust for the shell and Lua only for Hyprland configuration. It does not use Quickshell.
 
@@ -34,7 +34,7 @@ From the Caylin checkout, run:
 ./install.sh
 ```
 
-The installer selects the stable Rust toolchain explicitly when `rustup` is present. It then builds Caylin, installs `caylin` to `~/.local/bin`, adds that directory to your shell's `PATH` without duplicating the entry, copies the Hyprland Lua module to `~/.config/caylin/hyprland.lua`, and adds a safe loader to an existing `~/.config/hypr/hyprland.lua`. Open a new terminal after installation so the PATH change is loaded.
+The installer selects the stable Rust toolchain explicitly when `rustup` is present. It then builds Caylin, installs `caylin` to `~/.local/bin`, adds that directory to your shell's `PATH` without duplicating the entry, installs the Hyprland Lua module and default settings under `~/.config/caylin/`, and adds a safe loader to an existing `~/.config/hypr/hyprland.lua`. Existing settings are preserved. Open a new terminal after installation so the PATH change is loaded.
 
 After installation, the normal one-line startup command is:
 
@@ -50,9 +50,21 @@ From the repository root:
 cargo run --release
 ```
 
-The notch should appear at the top-center with content like `1  ·  23:08`. It reads `config/caylin.lua` by walking up from the executable, so building inside this repository keeps the configuration next to Caylin.
+The notch should appear at the top-center with content like `1  ·  23:08`. It reads the user settings file at `~/.config/caylin/caylin.lua` (or `$XDG_CONFIG_HOME/caylin/caylin.lua` when configured). If the file is missing, Caylin falls back to its built-in defaults.
 
-Edit `config/caylin.lua` to change width, height, colors, spacing, or polling speed. Restart Caylin after changing it.
+Edit `~/.config/caylin/caylin.lua` to change width, height, colors, spacing, or polling speed. Restart Caylin after changing it. The repository's `config/caylin.lua` is only the shipped default template.
+
+## Settings commands
+
+The settings commands operate on the user-owned file under `~/.config/caylin/`:
+
+```sh
+caylin settings          # show available commands
+caylin settings path     # print the active file path
+caylin settings show     # print the current settings
+caylin settings init     # create the default file if it is missing
+caylin settings edit     # open it with $VISUAL or $EDITOR
+```
 
 The Rust process polls the small runtime status file, so this remains deliberately simple while the design is still settling.
 

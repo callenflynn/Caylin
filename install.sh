@@ -28,6 +28,12 @@ fi
 mkdir -p "$BIN_DIR" "$CAYLIN_CONFIG_DIR"
 install -m 0755 "$ROOT_DIR/target/release/caylin" "$BIN_DIR/caylin"
 install -m 0644 "$ROOT_DIR/hyprland/caylin.lua" "$CAYLIN_CONFIG_DIR/hyprland.lua"
+if [ -e "$CAYLIN_CONFIG_DIR/caylin.lua" ]; then
+    printf 'Settings already exist: %s\n' "$CAYLIN_CONFIG_DIR/caylin.lua"
+else
+    install -m 0644 "$ROOT_DIR/config/caylin.lua" "$CAYLIN_CONFIG_DIR/caylin.lua"
+    printf 'Installed settings: %s\n' "$CAYLIN_CONFIG_DIR/caylin.lua"
+fi
 printf 'Installed: %s\n' "$BIN_DIR/caylin"
 printf 'Installed Hyprland module: %s\n' "$CAYLIN_CONFIG_DIR/hyprland.lua"
 

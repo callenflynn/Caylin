@@ -3,6 +3,8 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 
+pub const DEFAULT_CONFIG: &str = include_str!("../config/caylin.lua");
+
 #[derive(Clone, Debug)]
 pub struct Config {
     pub renderer: String,
@@ -38,12 +40,22 @@ impl Default for Config {
     }
 }
 
+pub fn user_config_path() -> PathBuf {
+    if let Ok(path) = env::var("CAYLIN_CONFIG") {
+        return PathBuf::from(path);
+    }
+
+    let config_home = env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| env::var_os("HOME").map(|home| PathBuf::from(home).join(".config")))
+        .unwrap_or_else(|| PathBuf::from(".config"));
+    config_home.join("caylin/caylin.lua")
+}
+
 fn candidate_paths() -> Vec<PathBuf> {
     let mut paths = Vec::new();
 
-    if let Ok(path) = env::var("CAYLIN_CONFIG") {
-        paths.push(PathBuf::from(path));
-    }
+    paths.push(user_config_path());
 
     if let Ok(exe) = env::current_exe() {
         for ancestor in exe.ancestors() {

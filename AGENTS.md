@@ -38,7 +38,7 @@ Caylin/
 ├── README.md
 ├── build.sh
 ├── config/
-│   └── caylin.lua
+│   └── caylin.lua          # shipped default template
 ├── hyprland/
 │   └── caylin.lua
 └── src/
@@ -56,7 +56,7 @@ Keep Rust modules focused:
 - `installer.rs` detects and safely updates the user’s Hyprland Lua configuration.
 - `hyprland.rs` reads Hyprland state and exposes small typed values to the UI.
 - `ui.rs` owns the GTK4 layer-shell window, widget tree, CSS, and main-loop updates.
-- `config/caylin.lua` contains visual and behavior settings that users are expected to edit.
+- `config/caylin.lua` contains the shipped default settings template; user settings belong in `$XDG_CONFIG_HOME/caylin/caylin.lua` or `$HOME/.config/caylin/caylin.lua`.
 - `hyprland/caylin.lua` contains the repository-owned Hyprland Lua integration.
 
 Do not put all behavior into `main.rs`. If a file starts accumulating unrelated responsibilities, split it before adding more features.
@@ -237,7 +237,7 @@ A safe loader must check the result of `loadfile` before calling it. Never write
 
 ## Configuration policy
 
-Keep user-editable settings in `config/caylin.lua`. Use clear lowercase snake_case keys. Every setting needs a sensible default in Rust.
+Keep the shipped settings template in `config/caylin.lua`, but keep user-edited settings in `$XDG_CONFIG_HOME/caylin/caylin.lua` or `$HOME/.config/caylin/caylin.lua`. Use clear lowercase snake_case keys. Every setting needs a sensible default in Rust.
 
 A missing config file must not prevent Caylin from starting. A malformed config file should produce a concise diagnostic and fall back to defaults.
 
