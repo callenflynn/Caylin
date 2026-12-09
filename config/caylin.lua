@@ -4,6 +4,7 @@ return {
   width = 240,
   height = 38,
   top_margin = 8,
+  renderer = "cairo",
 
   background = "#090909",
   border = "#292929",
