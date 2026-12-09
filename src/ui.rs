@@ -7,6 +7,24 @@ use std::fmt::Write;
 use std::time::Duration;
 
 pub fn build(app: &Application, config: Config) {
+    let Some(display) = gtk4::gdk::Display::default() else {
+        eprintln!("Caylin: no Wayland display is available");
+        return;
+    };
+    let monitors = display.monitors();
+
+    for index in 0..monitors.n_items() {
+        let Some(monitor) = monitors
+            .item(index)
+            .and_then(|object| object.downcast::<gtk4::gdk::Monitor>().ok())
+        else {
+            continue;
+        };
+        build_monitor_window(app, &config, &monitor);
+    }
+}
+
+fn build_monitor_window(app: &Application, config: &Config, monitor: &gtk4::gdk::Monitor) {
     let window = ApplicationWindow::builder().application(app).build();
     window.set_decorated(false);
     window.set_resizable(false);
@@ -16,6 +34,7 @@ pub fn build(app: &Application, config: Config) {
     window.init_layer_shell();
     window.set_layer(Layer::Top);
     window.set_namespace(Some("caylin"));
+    window.set_monitor(Some(monitor));
     window.set_anchor(Edge::Top, true);
     window.set_anchor(Edge::Left, false);
     window.set_anchor(Edge::Right, false);
