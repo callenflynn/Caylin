@@ -37,7 +37,7 @@ pub fn build(app: &Application, config: Config) {
     let mut css = String::new();
     let _ = write!(
         css,
-        "#notch {{ background: {}; border: 1px solid {}; border-radius: {}px; padding: 0 18px; }} #notch-label {{ color: {}; font: {} {}px sans-serif; }}",
+        ".caylin-window {{ background: transparent; }} #notch {{ background: {}; border: 1px solid {}; border-radius: {}px; padding: 0 18px; }} #notch-label {{ color: {}; font: {} {}px sans-serif; }}",
         config.background,
         config.border,
         config.height / 2,
